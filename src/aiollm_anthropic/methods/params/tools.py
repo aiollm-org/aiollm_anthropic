@@ -1829,6 +1829,46 @@ class UserLocationParam(BaseAPIType):
     )
 
 
+class WaitTool20261101Param(BaseAPIType):
+    """`WaitTool20261101Param` from the Anthropic Messages API.
+
+    The tool that the model calls when it has nothing to do until a
+    running
+    tool call has a result.
+
+    Declare it from the first request of a conversation, so that
+    `tools`
+    does not change midway. A request must declare it once `messages`
+    holds
+    a `tool_result` whose `status` is `running`, or a later result
+    for the
+    same call.
+
+    The API does not wait. After a `wait` call, send your next
+    request when
+    a result is ready, or when any `timeout_seconds` in the `wait`
+    call's
+    input or your `max_wait_seconds` has passed. In that request,
+    answer
+    the `wait` call with a `tool_result` of its own, and send each
+    ready
+    result as a `tool_result` with the `tool_use_id` of the call that
+    it
+    belongs to.
+    """
+
+    __upstream_schema__ = "WaitTool20261101Param"
+    model_config = ConfigDict(extra="forbid")
+    name: Annotated[Literal["wait"], Field(title="Name")] = "wait"
+    type: Annotated[Literal["wait_20261101"], Field(title="Type")] = (
+        "wait_20261101"
+    )
+    cache_control: CacheControlEphemeralParam | None | MISSING = MISSING
+    max_wait_seconds: Annotated[
+        int | MISSING, Field(title="Max Wait Seconds")
+    ] = MISSING
+
+
 class WebFetchToolResultErrorBlock(BaseAPIType):
     """`WebFetchToolResultErrorBlock` from the Anthropic Messages API."""
 
@@ -2989,6 +3029,7 @@ ToolTextEditor20250728Param.model_rebuild()
 ToolUseBlock.model_rebuild()
 ToolUseBlockParam.model_rebuild()
 UserLocationParam.model_rebuild()
+WaitTool20261101Param.model_rebuild()
 WebFetchToolResultErrorBlock.model_rebuild()
 WebFetchToolResultErrorBlockParam.model_rebuild()
 WebFetchURLSourceAllParam.model_rebuild()
@@ -3153,6 +3194,7 @@ __all__ = [
     "ToolUseBlock",
     "ToolUseBlockParam",
     "UserLocationParam",
+    "WaitTool20261101Param",
     "WebFetchBlock",
     "WebFetchTool20250910Param",
     "WebFetchTool20260209Param",

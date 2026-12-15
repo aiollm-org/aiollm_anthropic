@@ -60,6 +60,7 @@ from .tools import (
     ToolTextEditor20250728Param,
     ToolUseBlock,
     ToolUseBlockParam,
+    WaitTool20261101Param,
     WebFetchTool20250910Param,
     WebFetchTool20260209Param,
     WebFetchTool20260309Param,
@@ -449,6 +450,10 @@ class ToolResultBlockParam(BaseAPIType):
         Field(title="Content"),
     ] = MISSING
     is_error: Annotated[bool | MISSING, Field(title="Is Error")] = MISSING
+    status: Annotated[
+        Literal["running", "completed", "failed"] | MISSING,
+        Field(title="Status"),
+    ] = MISSING
     toolset_name: Annotated[
         str | None | MISSING, Field(title="Toolset Name")
     ] = MISSING
@@ -606,15 +611,12 @@ class CreateMessageParams(BaseAPIType):
             "claude-opus-5",
             "claude-opus-4-8",
             "claude-opus-4-7",
-            "claude-mythos-preview",
             "claude-opus-4-6",
             "claude-sonnet-4-6",
             "claude-haiku-4-5",
             "claude-haiku-4-5-20251001",
             "claude-opus-4-5",
             "claude-opus-4-5-20251101",
-            "claude-sonnet-4-5",
-            "claude-sonnet-4-5-20250929",
         ]
         | str,
         Field(title="Model"),
@@ -633,7 +635,7 @@ class CreateMessageParams(BaseAPIType):
         Literal["auto", "standard_only"] | MISSING, Field(title="Service Tier")
     ] = MISSING
     speed: Annotated[
-        Literal["fast", "standard"] | None | MISSING, Field(title="Speed")
+        Literal["standard", "fast"] | None | MISSING, Field(title="Speed")
     ] = MISSING
     stop_sequences: Annotated[
         list[str] | MISSING, Field(title="Stop Sequences")
@@ -683,6 +685,7 @@ class CreateMessageParams(BaseAPIType):
             | WebFetchTool20260318Param
             | ToolSearchToolBm2520251119Param
             | ToolSearchToolRegex20251119Param
+            | WaitTool20261101Param
         ]
         | MISSING,
         Field(title="Tools"),
@@ -719,15 +722,12 @@ class MessagesCreateWireBody(BaseAPIType):
             "claude-opus-5",
             "claude-opus-4-8",
             "claude-opus-4-7",
-            "claude-mythos-preview",
             "claude-opus-4-6",
             "claude-sonnet-4-6",
             "claude-haiku-4-5",
             "claude-haiku-4-5-20251001",
             "claude-opus-4-5",
             "claude-opus-4-5-20251101",
-            "claude-sonnet-4-5",
-            "claude-sonnet-4-5-20250929",
         ]
         | str,
         Field(title="Model"),
@@ -746,7 +746,7 @@ class MessagesCreateWireBody(BaseAPIType):
         Literal["auto", "standard_only"] | MISSING, Field(title="Service Tier")
     ] = MISSING
     speed: Annotated[
-        Literal["fast", "standard"] | None | MISSING, Field(title="Speed")
+        Literal["standard", "fast"] | None | MISSING, Field(title="Speed")
     ] = MISSING
     stop_sequences: Annotated[
         list[str] | MISSING, Field(title="Stop Sequences")
@@ -796,6 +796,7 @@ class MessagesCreateWireBody(BaseAPIType):
             | WebFetchTool20260318Param
             | ToolSearchToolBm2520251119Param
             | ToolSearchToolRegex20251119Param
+            | WaitTool20261101Param
         ]
         | MISSING,
         Field(title="Tools"),
@@ -832,15 +833,12 @@ class StreamMessageParams(BaseAPIType):
             "claude-opus-5",
             "claude-opus-4-8",
             "claude-opus-4-7",
-            "claude-mythos-preview",
             "claude-opus-4-6",
             "claude-sonnet-4-6",
             "claude-haiku-4-5",
             "claude-haiku-4-5-20251001",
             "claude-opus-4-5",
             "claude-opus-4-5-20251101",
-            "claude-sonnet-4-5",
-            "claude-sonnet-4-5-20250929",
         ]
         | str,
         Field(title="Model"),
@@ -859,7 +857,7 @@ class StreamMessageParams(BaseAPIType):
         Literal["auto", "standard_only"] | MISSING, Field(title="Service Tier")
     ] = MISSING
     speed: Annotated[
-        Literal["fast", "standard"] | None | MISSING, Field(title="Speed")
+        Literal["standard", "fast"] | None | MISSING, Field(title="Speed")
     ] = MISSING
     stop_sequences: Annotated[
         list[str] | MISSING, Field(title="Stop Sequences")
@@ -907,6 +905,7 @@ class StreamMessageParams(BaseAPIType):
             | WebFetchTool20260318Param
             | ToolSearchToolBm2520251119Param
             | ToolSearchToolRegex20251119Param
+            | WaitTool20261101Param
         ]
         | MISSING,
         Field(title="Tools"),

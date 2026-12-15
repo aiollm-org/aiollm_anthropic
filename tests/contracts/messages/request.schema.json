@@ -5722,6 +5722,15 @@
      "title": "Is Error",
      "type": "boolean"
     },
+    "status": {
+     "enum": [
+      "running",
+      "completed",
+      "failed"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
     "toolset_name": {
      "anyOf": [
       {
@@ -6563,6 +6572,41 @@
     "role"
    ],
    "title": "UserMessageParam",
+   "type": "object"
+  },
+  "WaitTool20261101Param": {
+   "description": "The tool that the model calls when it has nothing to do until a running\ntool call has a result.\n\nDeclare it from the first request of a conversation, so that `tools` does not\nchange midway. A request must declare it once `messages` holds a `tool_result`\nwhose `status` is `running`, or a later result for the same call.\n\nThe API does not wait. After a `wait` call, send your next request when a\nresult is ready, or when any `timeout_seconds` in the `wait` call's input or\nyour `max_wait_seconds` has passed. In that request, answer the `wait` call\nwith a `tool_result` of its own, and send each ready result as a `tool_result`\nwith the `tool_use_id` of the call that it belongs to.",
+   "properties": {
+    "name": {
+     "const": "wait",
+     "title": "Name",
+     "type": "string"
+    },
+    "type": {
+     "const": "wait_20261101",
+     "title": "Type",
+     "type": "string"
+    },
+    "cache_control": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/CacheControlEphemeralParam"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "max_wait_seconds": {
+     "title": "Max Wait Seconds",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "name",
+    "type"
+   ],
+   "title": "WaitTool20261101Param",
    "type": "object"
   },
   "WebFetchBlock": {
@@ -8048,15 +8092,12 @@
       "claude-opus-5",
       "claude-opus-4-8",
       "claude-opus-4-7",
-      "claude-mythos-preview",
       "claude-opus-4-6",
       "claude-sonnet-4-6",
       "claude-haiku-4-5",
       "claude-haiku-4-5-20251001",
       "claude-opus-4-5",
-      "claude-opus-4-5-20251101",
-      "claude-sonnet-4-5",
-      "claude-sonnet-4-5-20250929"
+      "claude-opus-4-5-20251101"
      ],
      "type": "string"
     },
@@ -8129,8 +8170,8 @@
    "anyOf": [
     {
      "enum": [
-      "fast",
-      "standard"
+      "standard",
+      "fast"
      ],
      "type": "string"
     },
@@ -8273,6 +8314,9 @@
      },
      {
       "$ref": "#/$defs/ToolSearchToolRegex20251119Param"
+     },
+     {
+      "$ref": "#/$defs/WaitTool20261101Param"
      }
     ]
    },
